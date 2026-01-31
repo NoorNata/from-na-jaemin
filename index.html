@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SM Entertainment | Na Jaemin Official Confirmation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #ffffff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: 'Montserrat', sans-serif; overflow: hidden; } 
+        .card { background: white; padding: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.05); text-align: center; width: 380px; border-top: 5px solid #000; transition: all 0.5s ease; } 
+        .sm-logo { font-weight: 700; letter-spacing: 6px; font-size: 12px; margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 10px; color: #000; }
+        .header-status { font-weight: bold; font-size: 11px; letter-spacing: 2px; margin-bottom: 15px; }
+        .scan-area { padding: 25px; background: #fafafa; border: 1px solid #eee; margin-bottom: 20px; }
+        .fingerprint-icon { font-size: 60px; cursor: pointer; filter: grayscale(1); transition: 0.3s; }
+        .scanning { filter: grayscale(0); color: #000; animation: pulse 0.8s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .surat-resmi { text-align: left; background: #fff; padding: 20px; border: 1px solid #eee; font-size: 11px; line-height: 1.8; position: relative; }
+        .stempel { color: #000; font-weight: bold; border: 2px solid #000; display: inline-block; padding: 4px 8px; transform: rotate(-15deg); position: absolute; bottom: 15px; right: 15px; font-size: 9px; }
+
+        /* STEP 4: BAGIAN YANG KAMU TANYAKAN */
+        .artist-photo {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            /* GANTI URL DI BAWAH INI UNTUK REPLACE GAMBAR */
+            background-image: url('Behind The Scene [Flying Kiss].JPG');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .artist-name { font-weight: 700; font-size: 20px; letter-spacing: 3px; margin: 5px 0; }
+        .korean-name { font-size: 16px; color: #888; margin-bottom: 15px; letter-spacing: 2px; }
+        .sm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #eee; margin: 20px -40px; }
+        .sm-grid-item { background: white; padding: 12px; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #666; }
+        .hidden { display: none; }
+        #nextBtn { margin-top: 20px; background: #000; color: #fff; border: none; padding: 12px; cursor: pointer; width: 100%; font-size: 11px; letter-spacing: 1px; }
+        .btn-sm { background: #000; color: #fff; border: none; padding: 14px; text-transform: uppercase; font-size: 11px; letter-spacing: 2px; cursor: pointer; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="sm-logo">SM ENTERTAINMENT</div>
+
+        <div id="step1">
+            <div class="header-status">PRIVATE DELIVERY SERVICE</div>
+            <p style="font-size: 11px; color: #888;">SENDER: NA JAEMIN (나재민)</p>
+            <p style="font-size: 12px; margin: 20px 0;">Sebuah paket spesial telah tiba untuk Anda.</p>
+            <button class="btn-sm" onclick="goStep2()">OPEN GIFT</button>
+        </div>
+
+        <div id="step2" class="hidden">
+            <div class="header-status">BIOMETRIC AUTHENTICATION</div>
+            <div class="scan-area">
+                <img src="fingerprint_icon_208830.png" id="scanner" class="fingerprint-icon" 
+                     onmousedown="startScan()" onmouseup="stopScan()" 
+                     ontouchstart="startScan()" ontouchend="stopScan()" 
+                     width="100" style="border-radius: 10px; cursor: pointer;">
+                <div id="progressText" style="font-size: 9px; color: #aaa; margin-top: 10px;">HOLD TO VERIFY</div>
+            </div>
+        </div>
+
+        <div id="step3" class="hidden">
+            <div class="surat-resmi">
+                <p style="font-weight: bold; letter-spacing: 1px;">OFFICIAL ANNOUNCEMENT</p>
+                <hr style="border: 0; border-top: 1px solid #eee;">
+                <p>Melalui verifikasi ini, SM Entertainment mengonfirmasi bahwa subjek:</p>
+                <p style="font-size: 13px; color: #000; background: #f9f9f9; padding: 5px; text-align: center;"><b>RESMI MENJADI MILIK NA JAEMIN</b></p>
+                <p>Kontrak kepemilikan ini bersifat permanen dan berlaku selamanya.</p>
+                <div class="stempel">Jaemin's Wife Verified</div>
+            </div>
+            <button id="nextBtn" onclick="finalStep()">VIEW MESSAGE FROM JAEMIN →</button>
+        </div>
+
+        <div id="step4" class="hidden">
+            <div class="artist-photo"></div>
+            <div class="artist-name">NA JAEMIN</div>
+            <div class="korean-name">나재민</div>
+            <div class="artist-name">PLEASE LOVE YOURSELF MORE THAN ANYTHING</div>
+            <div class="sm-grid">
+                <div class="sm-grid-item">Group: NCT DREAM</div>
+                <div class="sm-grid-item">Position: Your Husband</div>
+                <div class="sm-grid-item">Status: In Love</div>
+                <div class="sm-grid-item">Date: Forever</div>
+            </div>
+            <p style="font-size: 10px; color: #888; margin-top: 20px; letter-spacing: 1px;">© 2026 SM ENTERTAINMENT Co., Ltd.</p>
+        </div>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)(); 
+        function playTone(freq, duration) { 
+            const osc = audioCtx.createOscillator(); 
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination); 
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime); 
+            osc.start(); osc.stop(audioCtx.currentTime + duration); 
+        }
+
+        let scanTimer;
+        function goStep2() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        }
+
+        function startScan() {
+            const scanner = document.getElementById('scanner');
+            const text = document.getElementById('progressText');
+            scanner.classList.add('scanning');
+            text.innerText = "VERIFYING BIOMETRICS...";
+            playTone(500, 0.1);
+            scanTimer = setTimeout(() => {
+                playTone(900, 0.4);
+                goStep3();
+            }, 2500); 
+        }
+
+        function stopScan() {
+            const scanner = document.getElementById('scanner');
+            const text = document.getElementById('progressText');
+            scanner.classList.remove('scanning');
+            text.innerText = "VERIFICATION FAILED";
+            clearTimeout(scanTimer);
+        }
+
+        function goStep3() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            setTimeout(() => { document.getElementById('nextBtn').style.display = 'block'; }, 2500);
+        }
+
+        function finalStep() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
